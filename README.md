@@ -1,64 +1,87 @@
-# Frontier Legends: Arunachal Pradesh, Uncovered
+# Arunachal Pradesh, Uncovered: microsite
 
-High-fidelity editorial travel website prototype designed for GitHub Pages.
+A static website in plain HTML, CSS and JavaScript. It needs no build tools or server code, so it runs on GitHub Pages as it is.
 
-## Run locally
+## Pages
 
-Open `index.html` directly in a browser, or use any simple static server. The prototype uses hash routing, so it works on GitHub Pages without server-side routing configuration.
-
-## Deploy to GitHub Pages
-
-1. Create a GitHub repository.
-2. Upload the contents of this folder to the repository root.
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the main branch and `/ (root)` folder, then save.
-6. Open the generated GitHub Pages URL.
-
-No build step is required.
-
-## Project structure
-
-- `index.html` — document shell
-- `styles.css` — responsive editorial design system
-- `script.js` — hash routing, interactions, circuit data and prototype states
-- `assets/images/` — local client-provided photography only
-
-## Replacing placeholder content later
-
-- Replace circuit copy/data in `script.js`.
-- Replace the simulated ILP/map interactions with real integrations if required.
-- Insert final video URLs in the Watch the Series section.
-- Insert the approved archive URL/QR asset in Discover More.
-- Connect the concierge form to a real backend or form service.
-
-## Asset policy / audit
-
-All photographic files in `assets/images/` are local copies of the client-provided images supplied with the brief. No stock photography, external image URLs, Google Images, AI-generated photography, or remote photography is referenced by the website.
-
-### Supplied asset mapping
-
-| Local asset | Visual subject / intended use |
+| File | Page |
 |---|---|
-| `musician-mountains.png` | Musician with mountain backdrop — homepage hero |
-| `hat-badge.png` | Traditional hat/badge detail — heritage visual support |
-| `travellers-mountains.png` | Travellers viewing mountains — introduction / adventure |
-| `mist-mountains.png` | Misty mountain layers — History Trail |
-| `snow-peaks.png` | Snow peaks — editorial / Story |
-| `mountain-home.png` | Mountain home with peaks — Stay & Travel / Kingdom Route |
-| `orange-grove.png` | Orange grove — everyday frontier visual |
-| `dancers.png` | Young people in traditional dress — Living Culture |
-| `local-guide.png` | Local person in traditional hat — people / guide visual |
-| `women-market.png` | People and market setting — culture |
-| `river-aerial.png` | Aerial river and rocky bed — wilderness / scale |
-| `forest-aerial.png` | Dense forest canopy — Wild Frontier |
-| `garden-house.png` | House surrounded by garden — Stay & Travel |
-| `oranges-window.png` | Orange tree viewed through framing — Stay & Travel |
-| `orchard.png` | Orange orchard — culture / agriculture atmosphere |
-| `valley-aerial.png` | Large mountain valley — Mystery Trail |
-| `orange-market.png` | Oranges displayed at market — food / culture |
-| `children-festival.png` | Children at cultural gathering — Living Culture |
-| `orange-baskets.png` | Oranges in woven baskets — Discover More / food |
+| `index.html` | Home: hero, the split section (Choose Your Frontier / Everything Between You and the Frontier), The Story teaser, The History Trail playlist, Watch the Series, closing |
+| `plan.html` | Plan Your Journey: Inner Line Permit, Getting There, Where to Stay, When to Go, Know Before You Go, Plan With a Local |
+| `circuits.html` | The Circuits: all six circuits |
+| `history-trail.html` | The History Trail detail page |
+| `story.html` | The Story |
+| `watch.html` | Watch the Series |
+| `discover.html` | Discover More |
+| `contact.html` | Contact / Trip Concierge |
+
+## The split section on the home page
+
+Right after the hero, the screen splits in two: **Choose Your Frontier** on the left and **Everything Between You and the Frontier** on the right.
+
+- Clicking one side makes it expand across the screen. The other side shrinks to a thin tab, and that section's content opens below.
+- Clicking the thin tab switches to the other side.
+- **Close** returns to the 50/50 split.
+- The hero buttons and the links `index.html#circuits` and `index.html#plan` open a side directly.
+
+## Photos
+
+The site uses the client photos in `assets/images/` (PNG originals, left untouched). Compressed JPG copies for the web are in `images/` (about 4 MB in total against 55 MB for the PNGs).
+
+The `LOCAL` list in `_src/build.py` sets which photo appears in each spot. To change a photo, either:
+
+- **Replace the file:** save a new image in `images/` under the same name, or
+- **Repoint the spot:** edit the `LOCAL` list and run `python3 _src/build.py`.
+
+Each spot also has a free Unsplash stock photo (`data-stock`) as a backup. It is used only if the local file is missing.
+
+| Client photo | Used for |
+|---|---|
+| musician-mountains | Home hero, local guide card |
+| snow-peaks | Choose Your Frontier panel, playlist chapter, Watch the Series, Story hero |
+| travellers-mountains | Everything Between You and the Frontier panel, closing, guide card |
+| mist-mountains | The History Trail (card, playlist, detail hero) |
+| forest-aerial | The Wild Frontier, Story |
+| mountain-home | The Kingdom Route, stays |
+| river-aerial | The Adventure Ride, What You'll Feel |
+| dancers | The Living Culture Circuit, episode thumbnail, Story |
+| valley-aerial | The Mystery Trail, maps, Watch the Series |
+| hat-badge, children-festival, women-market, local-guide | Story, guides, concierge |
+| garden-house, oranges-window | Where to Stay |
+| orange-market, orange-baskets, orchard, orange-grove | Discover More, episode thumbnails |
+
+Recommended sizes: 2400px wide for full-screen images (hero, fork, closing) and 1200px wide for cards. Compress them first, for example with squoosh.app.
+
+- **Hero video:** in `index.html`, uncomment the `<video>` line under the hero and add `videos/hero.mp4`.
+- **Logo:** replace the text `LOGO` inside each `<a class="logo-slot">` with `<img src="images/logo.svg" alt="">`.
+- **Episode and archive embeds:** paste the embed code where the HTML comment says so in `watch.html` and `discover.html`.
+- **Contact form:** set the form's `action` in `contact.html` to your form service (for example Formspree) before going live.
+
+## Publishing on GitHub Pages
+
+1. Create a new repository on GitHub, for example `arunachal-pradesh`.
+2. Upload everything in this folder to the repository: on the repository page, choose **Add file > Upload files**, drag the files and folders in, then **Commit changes**.
+3. Open **Settings > Pages**.
+4. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose branch `main` and folder `/ (root)`, then **Save**.
+5. After a minute or two the site is live at `https://<your-username>.github.io/arunachal-pradesh/`.
+
+All links in the site are relative, so they work under that sub-path and on a custom domain.
+
+## Editing
+
+- **Copy:** edit the HTML files directly.
+- **Colours and fonts:** the variables at the top of `css/style.css`.
+- **Interactions:** `js/main.js`.
+
+### The `_src` folder (optional)
+
+The `_src` folder holds each page's content plus a small script, `build.py`, that adds the shared header and footer to every page. To change the header or footer on all pages at once, edit `_src/build.py` and run:
+
+```
+python3 _src/build.py
+```
+
+The script rebuilds every HTML page from `_src`, which overwrites direct edits to those HTML files. Edit one way or the other, not both. If you won't use it, you can delete `_src`.
 
 ## Important
 
