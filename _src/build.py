@@ -127,7 +127,7 @@ STOCK = {
 }
 # Client photos (assets/images, web copies in images/) used for each spot.
 LOCAL = {
-    "hero": "musician-mountains", "fork-circuits": "snow-peaks", "fork-plan": "travellers-mountains",
+    "hero": "hero-snow-peaks", "fork-circuits": "snow-peaks", "fork-plan": "travellers-mountains",
     "circuit-history": "mist-mountains", "circuit-wild": "forest-aerial", "circuit-kingdom": "mountain-home",
     "circuit-adventure": "river-aerial", "circuit-culture": "dancers", "circuit-mystery": "valley-aerial",
     "story-1": "hat-badge", "story-2": "forest-aerial", "story-3": "children-festival",

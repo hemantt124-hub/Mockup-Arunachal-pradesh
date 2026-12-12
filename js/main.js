@@ -170,7 +170,30 @@
     reveals.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* 9. Hero video pause */
+  /* 9. Watch the Series: YouTube player loads only when played */
+  $$("[data-series]").forEach(function (box) {
+    var yt = $(".yt", box);
+    var title = $(".series__title", box), channel = $(".series__channel", box), link = $(".series__link", box);
+    var items = $$("[data-video]", box);
+    var load = function (id) {
+      yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' +
+        (title ? title.textContent.replace(/"/g, "&quot;") : "Video") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    };
+    $(".yt__play", box).addEventListener("click", function () { load(yt.getAttribute("data-current")); });
+    items.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-video");
+        items.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        yt.setAttribute("data-current", id);
+        if (title) title.textContent = btn.getAttribute("data-title");
+        if (channel) channel.textContent = btn.getAttribute("data-channel");
+        if (link) link.href = "https://www.youtube.com/watch?v=" + id;
+        load(id);
+      });
+    });
+  });
+
+  /* 10. Hero video pause */
   $$(".hero__pause").forEach(function (b) {
     b.addEventListener("click", function () {
       var v = b.closest(".hero").querySelector("video");
@@ -181,6 +204,6 @@
     });
   });
 
-  /* 10. Footer year */
+  /* 11. Footer year */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

@@ -220,8 +220,17 @@ h1, h2, h3, p { margin: 0; }
 .episodes__player { flex: 2 1 600px; }
 .episodes__player .media { aspect-ratio: 16 / 9; }
 .episodes__list { flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px; }
-.episode { display: flex; gap: 16px; align-items: center; }
-.episode .media { flex: 0 0 150px; aspect-ratio: 16 / 9; background-color: var(--green); }
+.episode { display: flex; gap: 16px; align-items: center; width: 100%; padding: 8px; margin: -8px; background: none; border: 0; text-align: left; color: var(--ivory); cursor: pointer; transition: background .25s; }
+.episode:hover { background: rgba(220, 227, 221, 0.06); }
+.episode[aria-pressed="true"] { background: rgba(197, 163, 100, 0.12); }
+.episode[aria-pressed="true"] .episode__title { color: var(--gold); }
+.episode__thumb { position: relative; flex: 0 0 160px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--green); }
+.episode__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.episode__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; background: rgba(246, 243, 234, 0.92); color: var(--charcoal); display: flex; align-items: center; justify-content: center; }
+.episode__title { line-height: 1.35; }
+.yt { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.yt__poster { width: 100%; height: 100%; object-fit: cover; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .episode__channel { display: block; font-size: 11px; color: var(--gold); }
 .episode__title { display: block; margin-top: 6px; font-weight: 600; }
 
