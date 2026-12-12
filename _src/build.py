@@ -129,7 +129,7 @@ STOCK = {
 }
 # Client photos (assets/images, web copies in images/) used for each spot.
 LOCAL = {
-    "hero": "hero-snow-peaks", "fork-circuits": "snow-peaks", "fork-plan": "travellers-mountains",
+    "hero": "hero-snow-peaks", "fork-circuits": "valley-aerial", "fork-plan": "travellers-mountains-clean",
     "circuit-history": "mist-mountains", "circuit-wild": "forest-aerial", "circuit-kingdom": "mountain-home",
     "circuit-adventure": "river-aerial", "circuit-culture": "dancers", "circuit-mystery": "valley-aerial",
     "story-1": "hat-badge", "story-2": "forest-aerial", "story-3": "children-festival",
@@ -137,9 +137,9 @@ LOCAL = {
     "chapter-3": "snow-peaks", "chapter-4": "valley-aerial",
     "episode-tv18": "valley-aerial", "episode-tvus": "snow-peaks",
     "episode-thumb-1": "dancers", "episode-thumb-2": "orange-market", "episode-thumb-3": "women-market", "episode-thumb-4": "orchard",
-    "closing": "travellers-mountains", "map-getting-there": "valley-aerial",
+    "closing": "travellers-mountains-clean", "map-getting-there": "valley-aerial",
     "stay-1": "mountain-home", "stay-2": "garden-house", "stay-3": "oranges-window",
-    "guide-1": "local-guide", "guide-2": "women-market", "guide-3": "travellers-mountains", "guide-4": "musician-mountains",
+    "guide-1": "local-guide", "guide-2": "women-market", "guide-3": "travellers-mountains-clean", "guide-4": "musician-mountains",
     "history-hero": "mist-mountains", "history-story": "hat-badge", "history-route-map": "valley-aerial", "history-feel": "river-aerial",
     "story-hero": "snow-peaks", "story-still-1": "children-festival", "story-still-2": "dancers", "story-still-3": "women-market",
     "archive-main": "orange-market", "archive-1": "orange-baskets", "archive-2": "orchard", "archive-3": "orange-grove",
