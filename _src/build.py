@@ -1,9 +1,11 @@
 """Assemble static pages: shared head, header and footer around each page body.
 Run: python3 _src/build.py   (outputs *.html in the site root)"""
-import pathlib, re
+import pathlib, re, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
+# Version tag on css/js links so browsers fetch the newest files after each update
+ASSET_V = hashlib.md5((ROOT / "css/style.css").read_bytes() + (ROOT / "js/main.js").read_bytes()).hexdigest()[:8]
 
 PAGES = [
     # file, title, nav key, overlay header, description
@@ -30,7 +32,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={v}">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -90,7 +92,7 @@ FOOTER = """<footer class="site-footer">
     <div class="footer-base"><span>[Copyright placeholder]</span><span>[Legal links placeholder]</span></div>
   </div>
 </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=__V__"></script>
 </body>
 </html>
 """
@@ -156,6 +158,6 @@ def add_stock(html):
 
 for fname, title, key, overlay, desc in PAGES:
     body = (SRC / fname.replace(".html", ".body.html")).read_text(encoding="utf-8")
-    out = HEAD.format(title=title, desc=desc) + header(key, overlay) + '<main id="main">\n' + body + "</main>\n" + FOOTER
-    (ROOT / fname).write_text(add_stock(out), encoding="utf-8")
+    out = HEAD.format(title=title, desc=desc, v=ASSET_V) + header(key, overlay) + '<main id="main">\n' + body + "</main>\n" + FOOTER
+    (ROOT / fname).write_text(add_stock(out).replace("__V__", ASSET_V), encoding="utf-8")
     print("built", fname)

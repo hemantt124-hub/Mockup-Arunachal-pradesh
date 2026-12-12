@@ -176,7 +176,7 @@
     var title = $(".series__title", box), channel = $(".series__channel", box), link = $(".series__link", box);
     var items = $$("[data-video]", box);
     var load = function (id) {
-      yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' +
+      yt.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" title="' +
         (title ? title.textContent.replace(/"/g, "&quot;") : "Video") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     };
     $(".yt__play", box).addEventListener("click", function () { load(yt.getAttribute("data-current")); });
