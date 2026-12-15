@@ -336,3 +336,9 @@ textarea.field { padding-top: 14px; min-height: 160px; resize: vertical; }
 .series--single .yt { max-width: 1152px; }
 .series__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 28px; }
 .series--single .series__title { margin-top: 10px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
+
+/* Circuits in the split section: rows that stack down the page, no sideways scrolling */
+.circuit-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; }
+.circuit-stack .media { aspect-ratio: 4 / 5; }
+@media (max-width: 1000px) { .circuit-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .circuit-stack { grid-template-columns: 1fr; } .circuit-stack .media { aspect-ratio: 4 / 3; } }
