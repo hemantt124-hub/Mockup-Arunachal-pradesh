@@ -330,3 +330,9 @@ textarea.field { padding-top: 14px; min-height: 160px; resize: vertical; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Watch the Series: single featured video */
+.series--single { margin-top: 40px; }
+.series--single .yt { max-width: 1152px; }
+.series__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 28px; }
+.series--single .series__title { margin-top: 10px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
