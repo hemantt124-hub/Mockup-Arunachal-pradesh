@@ -45,7 +45,7 @@ def header(key, overlay):
     cls = "site-header site-header--overlay" if overlay else "site-header"
     return f"""<header class="{cls}">
   <div class="wrap site-header__inner">
-    <a class="logo-slot" href="index.html" aria-label="Home">LOGO</a>
+    <a class="logo-slot" href="index.html" aria-label="Arunachal Pradesh home"><img src="images/logo.png" alt="Arunachal Pradesh" width="162" height="87"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span class="sr-only">Menu</span></button>
     <nav class="nav" id="primary-nav" aria-label="Primary">{links}</nav>
   </div>
@@ -56,7 +56,7 @@ FOOTER = """<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo-slot" href="index.html" aria-label="Home">LOGO</a>
+        <a class="logo-slot" href="index.html" aria-label="Arunachal Pradesh home"><img src="images/logo.png" alt="Arunachal Pradesh" width="162" height="87"></a>
         <p class="footer-tag">India's last great frontier.</p>
         <div class="footer-ids"><span>TOURISM ID</span><span>PARTNER ID</span></div>
       </div>

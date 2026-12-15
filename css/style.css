@@ -72,8 +72,10 @@ h1, h2, h3, p { margin: 0; }
 .site-header--overlay { position: fixed; left: 0; right: 0; background: transparent; }
 .site-header--overlay.is-scrolled { background: rgba(25, 29, 27, 0.96); box-shadow: 0 1px 0 rgba(220, 227, 221, 0.12); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
-.logo-slot { display: inline-flex; align-items: center; justify-content: center; width: 150px; height: 48px; border: 1px solid rgba(246, 243, 234, 0.45); font-size: 12px; letter-spacing: 0.08em; color: var(--mist); }
-.logo-slot img { max-height: 44px; width: auto; }
+.logo-slot { display: inline-flex; align-items: center; padding: 6px 12px; background: rgba(246, 243, 234, 0.94); border-radius: 6px; }
+.logo-slot img { height: 56px; width: auto; }
+.site-footer .logo-slot img { height: 76px; }
+@media (max-width: 860px) { .logo-slot img { height: 48px; } }
 .nav { display: flex; gap: 36px; font-size: 15px; font-weight: 500; }
 .nav a { position: relative; padding: 10px 0; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 4px; height: 2px; background: var(--gold); transition: right .3s; }
@@ -244,7 +246,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Footer */
 .site-footer { background: var(--charcoal); color: var(--mist); padding: 80px 0 40px; border-top: 1px solid rgba(220, 227, 221, 0.12); }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; }
 .footer-grid nav, .footer-col { display: flex; flex-direction: column; gap: 12px; }
 .footer-grid a:hover { color: var(--gold); }
 .footer-col .eyebrow { color: var(--gold); font-size: 12px; }
